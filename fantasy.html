@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fantasy League</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="page">
+    <div class="shell shell--wide">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">◇</div>
+          <span>Fantasy</span>
+        </div>
+        <div class="topbar__actions">
+          <span class="pill" id="user-pill"></span>
+          <a class="btn btn--secondary" href="index.html" id="logout">Sign out</a>
+        </div>
+      </header>
+
+      <h1>Fantasy league</h1>
+      <p class="subtitle">Draft real academy swimmers. Team score updates from their meet points in the demo dataset.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <p class="card__title">Your team</p>
+          <label class="muted" for="team-name">Team name</label>
+          <input
+            type="text"
+            id="team-name"
+            class="select"
+            style="max-width: none; margin-bottom: 16px"
+            maxlength="48"
+          />
+          <p class="muted" style="margin-bottom: 8px">Pick up to 5 swimmers</p>
+          <div id="picker" style="display: flex; flex-direction: column; gap: 8px"></div>
+          <button type="button" class="btn btn--primary" id="save-team" style="margin-top: 18px">Save team</button>
+          <p class="muted" id="save-msg" style="margin-top: 12px; min-height: 1.2em"></p>
+        </div>
+        <div class="card">
+          <p class="card__title">Your score</p>
+          <div class="stat">
+            <div class="stat__label">Fantasy points (sum of swimmer meet points)</div>
+            <div class="stat__value" id="my-score">—</div>
+          </div>
+          <div class="table-wrap" style="margin-top: 16px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Swimmer</th>
+                  <th>Contributed</th>
+                </tr>
+              </thead>
+              <tbody id="my-breakdown"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card__title">Leaderboard</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Team</th>
+                <th>Manager</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody id="fan-lb-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/fantasy.js"></script>
+  </body>
+</html>

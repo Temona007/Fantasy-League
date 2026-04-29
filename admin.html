@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin — Imports</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="page">
+    <div class="shell shell--wide">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">◇</div>
+          <span>Admin</span>
+        </div>
+        <div class="topbar__actions">
+          <span class="pill" id="user-pill"></span>
+          <a class="btn btn--secondary" href="index.html" id="logout">Sign out</a>
+        </div>
+      </header>
+
+      <h1>Data &amp; import</h1>
+      <p class="subtitle">
+        Paste CSV rows in Hy-Tek–friendly layout. Names and meets must match the demo roster (validated in this MVP).
+      </p>
+
+      <div id="flash"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <p class="card__title">Import results (CSV)</p>
+          <p class="muted" style="margin-bottom: 12px">
+            Columns: <code>SwimmerLast,SwimmerFirst,EventLabel,Time,MeetName,Date,Course</code><br />
+            Example:
+            <code
+              >Chen,Maya,50 Free SCM,31.50,City Championship,2026-01-18,SCM</code
+            >
+          </p>
+          <textarea
+            id="csv-input"
+            class="input-area"
+            placeholder="SwimmerLast,SwimmerFirst,EventLabel,Time,MeetName,Date,Course"
+          ></textarea>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap">
+            <button type="button" class="btn btn--primary" id="btn-merge">Merge into dataset</button>
+            <button type="button" class="btn btn--secondary" id="btn-clear-import">Clear imported rows</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card__title">Snapshot</p>
+          <div class="stat" style="margin-bottom: 12px">
+            <div class="stat__label">Imported rows (local)</div>
+            <div class="stat__value" id="cnt-import">0</div>
+          </div>
+          <div class="stat" style="margin-bottom: 12px">
+            <div class="stat__label">Total result rows (demo + import)</div>
+            <div class="stat__value" id="cnt-total">0</div>
+          </div>
+          <p class="muted">
+            Multi-club fields are already modeled on swimmers (<code>clubId</code>) for a future subscription layer.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card__title">Recent imported rows</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Swimmer</th>
+                <th>Event</th>
+                <th>Time</th>
+                <th>Meet</th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody id="import-preview"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parent — Performance</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="page">
+    <div class="shell shell--wide">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">◇</div>
+          <span>Parent</span>
+        </div>
+        <div class="topbar__actions">
+          <span class="pill" id="user-pill"></span>
+          <a class="btn btn--secondary" href="index.html" id="logout">Sign out</a>
+        </div>
+      </header>
+
+      <h1>Performance</h1>
+      <p class="subtitle">Personal bests, club standing, badges, and meet history for your athletes.</p>
+
+      <div class="card" style="margin-bottom: 24px">
+        <p class="card__title">Swimmer</p>
+        <select class="select" id="swimmer-select" aria-label="Select swimmer"></select>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab tab--active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="leaderboard">Club leaderboard</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="meets">Meet results</button>
+      </div>
+
+      <div class="tab-panel" id="panel-overview" role="tabpanel">
+        <div class="grid-2">
+          <div class="card">
+            <p class="card__title">Points &amp; level</p>
+            <div class="stat">
+              <div class="stat__label">Top-10 swim index</div>
+              <div class="stat__value" id="stat-points">—</div>
+            </div>
+            <p class="muted" id="stat-level" style="margin-top: 12px"></p>
+          </div>
+          <div class="card">
+            <p class="card__title">Club rank</p>
+            <div class="stat">
+              <div class="stat__label">By points index (this club)</div>
+              <div class="stat__value" id="stat-rank">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="card__title">Personal bests</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Time</th>
+                  <th>Meet</th>
+                </tr>
+              </thead>
+              <tbody id="pb-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="card__title">Badges</p>
+          <div id="badges"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-leaderboard" role="tabpanel" hidden>
+        <div class="card">
+          <p class="card__title">50 Free SCM — club rankings</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Swimmer</th>
+                  <th>Best</th>
+                </tr>
+              </thead>
+              <tbody id="lb-50-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-meets" role="tabpanel" hidden>
+        <div class="card">
+          <p class="card__title">Competition</p>
+          <select class="select" id="meet-filter" aria-label="Filter by competition"></select>
+          <div class="table-wrap" style="margin-top: 16px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Time</th>
+                  <th>Points</th>
+                </tr>
+              </thead>
+              <tbody id="meet-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/parent.js"></script>
+  </body>
+</html>

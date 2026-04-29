@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in — Apex Swim Academy</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="login-hero page">
+      <div class="login-panel">
+        <div class="brand" style="justify-content: center; margin-bottom: 12px">
+          <div class="brand__mark" aria-hidden="true">◇</div>
+        </div>
+        <h1>Apex Swim Academy</h1>
+        <p class="subtitle">Performance hub and fantasy league — demo sign-in. Pick a role to enter with prefilled access.</p>
+
+        <div class="role-grid">
+          <button type="button" class="role-btn" id="btn-parent" aria-label="Continue as parent">
+            <span class="role-btn__icon role-btn__icon--parent" aria-hidden="true">◎</span>
+            <span class="role-btn__text">
+              <strong>Parent</strong>
+              <span>Jordan Lee — linked swimmers Maya &amp; Leo · view only</span>
+            </span>
+          </button>
+          <button type="button" class="role-btn" id="btn-fantasy" aria-label="Continue as fantasy player">
+            <span class="role-btn__icon role-btn__icon--fantasy" aria-hidden="true">◆</span>
+            <span class="role-btn__text">
+              <strong>Fantasy</strong>
+              <span>Alex Kim — build a team &amp; climb the leaderboard</span>
+            </span>
+          </button>
+          <button type="button" class="role-btn" id="btn-admin" aria-label="Continue as admin">
+            <span class="role-btn__icon role-btn__icon--admin" aria-hidden="true">▣</span>
+            <span class="role-btn__text">
+              <strong>Admin</strong>
+              <span>Coach Rivera — import results &amp; view data health</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="login-foot">MVP preview · no password · session only in this browser tab</p>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/core.js"></script>
+    <script>
+      const profiles = {
+        parent: { role: "parent", userId: "u_parent_1", name: "Jordan Lee" },
+        fantasy: { role: "fantasy", userId: "u_fan_1", name: "Alex Kim" },
+        admin: { role: "admin", userId: "u_admin_1", name: "Coach Rivera" },
+      };
+
+      function go(role) {
+        setSession(profiles[role]);
+        const map = { parent: "parent.html", fantasy: "fantasy.html", admin: "admin.html" };
+        window.location.href = map[role];
+      }
+
+      document.getElementById("btn-parent").addEventListener("click", () => go("parent"));
+      document.getElementById("btn-fantasy").addEventListener("click", () => go("fantasy"));
+      document.getElementById("btn-admin").addEventListener("click", () => go("admin"));
+    </script>
+  </body>
+</html>
